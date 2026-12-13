@@ -2,7 +2,9 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <title>ForSeta | Projekt Arfa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Forseta — Klarheit darüber, wer wem was schuldet. Persönliche Geldvereinbarungen ohne Peinlichkeiten, vergessene Überweisungen oder Diskussionen in Chats." />
+  <title>Forseta | Klarheit bei Vereinbarungen</title>
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
@@ -60,188 +62,2797 @@
     </div>
   </div>
 </aside>
-  <main class="max-w-3xl mx-auto px-4 py-14 space-y-12 flex-1 flex flex-col" id="main-content">
-    <!-- Hero -->
-    <section class="bg-white rounded-3xl shadow-2xl p-10 text-center mb-4">
-      <h1 class="text-4xl font-extrabold text-green-600 flex items-center justify-center gap-2 mb-2">
-        <span class="text-3xl">💸</span> ForSeta
-      </h1>
-      <p class="text-lg text-gray-800 mb-2">Ein einfacher und zuverlässiger Schuldenmanager – fair, schnell und ohne unnötige Fragen.<br>Behalte den Überblick über Schulden unter Freunden und Bekannten – offline, ohne Registrierung und ohne komplizierte Abläufe.</p>
-    </section>
-    <!-- Почему ForSeta? -->
-    <section class="bg-gray-50 rounded-2xl shadow-lg p-8">
-      <h2 class="text-xl font-bold text-green-700 mb-4">Warum ForSeta?</h2>
-      <ul class="space-y-3 text-base">
-        <li class="flex items-center gap-3"><span class="text-2xl">💰</span> Erfasst, wer wem wie viel schuldet</li>
-        <li class="flex items-center gap-3"><span class="text-2xl">🤝</span> Unterstützt Gruppenschulden und gemeinsame Ausgaben</li>
-        <li class="flex items-center gap-3"><span class="text-2xl">🔐</span> Lokale Datenspeicherung – sicher und privat</li>
-        <li class="flex items-center gap-3"><span class="text-2xl">📱</span> Plattformübergreifend: iOS, Android, Windows, macOS, Linux</li>
-        <li class="flex items-center gap-3"><span class="text-2xl">💬</span> Freundliche Erinnerungen – nicht aufdringlich</li>
-        <li class="flex items-center gap-3"><span class="text-2xl">📊</span> Alle Schulden und Rückzahlungen immer griffbereit</li>
-      </ul>
-    </section>
-    <!-- Как это работает -->
-    <section class="bg-white rounded-2xl shadow-lg p-8">
-      <h2 class="text-xl font-bold text-green-700 mb-4">So funktioniert's</h2>
-      <ul class="list-disc pl-6 text-gray-800 space-y-1">
-        <li>Füge Freunde und Schulden hinzu, erstelle Gruppen – zum Beispiel für gemeinsame Reisen oder Wohngemeinschaften.</li>
-        <li>ForSeta berechnet automatisch den Gesamtstand und zeigt klar, wer wem wie viel zurückzahlen muss.</li>
-        <li>Alle Daten bleiben auf deinem Gerät – keine Accounts, keine Cloud.</li>
-      </ul>
-    </section>
-    <!-- Для кого -->
-    <section class="bg-white rounded-2xl shadow-lg p-8">
-      <h2 class="text-xl font-bold text-green-700 mb-4">Für wen ist das?</h2>
-      <ul class="debtmate-for-list">
-        <li style="--i:1"><span class="for-avatar for-avatar1"></span>Freunde, die regelmäßig Ausgaben teilen</li>
-        <li style="--i:2"><span class="for-avatar for-avatar2"></span>Arbeitskollegen</li>
-        <li style="--i:3"><span class="for-avatar for-avatar3"></span>Mitbewohner</li>
-        <li style="--i:4"><span class="for-avatar for-avatar4"></span>Familien und Reisegruppen</li>
-        <li style="--i:5"><span class="for-avatar for-avatar5"></span>Alle, die keine Lust mehr auf manuelles Rechnen haben</li>
-      </ul>
-    </section>
-    <style>
-      .debtmate-for-list {
-        display: flex;
-        flex-direction: column;
-        gap: 0.7em;
-        margin-top: 0.5em;
-        margin-bottom: 0.5em;
-        padding-left: 0;
-      }
-      .debtmate-for-list li {
-        display: flex;
-        align-items: center;
-        gap: 0.9em;
-        font-size: 1.08em;
-        color: #374151;
-        list-style: none;
-        position: relative;
-        cursor: default;
-        border-radius: 0.7em;
-        transition: background 0.18s;
-      }
-      .debtmate-for-list li:hover {
-        background: #f0fdf4;
-      }
-      .for-avatar {
-        display: inline-block;
-        width: 1.7em;
-        height: 1.7em;
-        border-radius: 50%;
-        margin-right: 0.1em;
-        box-shadow: 0 2px 8px #0001;
-        background: #a7f3d0;
-        transition: transform 0.22s cubic-bezier(.4,1.6,.6,1), box-shadow 0.18s;
-        transform: scale(0.85);
-        will-change: transform;
-      }
-      /* Главный прыжок */
-      .debtmate-for-list li:hover .for-avatar {
-        animation: avatar-bounce-main 0.45s cubic-bezier(.4,1.6,.6,1);
-        z-index: 2;
-      }
-      /* Сосед справа */
-      .debtmate-for-list li:hover + li .for-avatar {
-        animation: avatar-bounce-side 0.45s 0.07s cubic-bezier(.4,1.6,.6,1);
-        z-index: 1;
-      }
-      /* Сосед слева */
-      .debtmate-for-list li:has(+ li:hover) .for-avatar {
-        animation: avatar-bounce-side 0.45s 0.07s cubic-bezier(.4,1.6,.6,1);
-        z-index: 1;
-      }
-      @keyframes avatar-bounce-main {
-        0% { transform: scale(0.85) translateY(0); }
-        30% { transform: scale(1.13) translateY(-13px); }
-        60% { transform: scale(0.98) translateY(2px); }
-        100% { transform: scale(0.85) translateY(0); }
-      }
-      @keyframes avatar-bounce-side {
-        0% { transform: scale(0.85) translateY(0); }
-        30% { transform: scale(1.04) translateY(-7px); }
-        60% { transform: scale(0.92) translateY(1.5px); }
-        100% { transform: scale(0.85) translateY(0); }
-      }
-      .for-avatar1 { background: linear-gradient(135deg, #34d399 60%, #a7f3d0 100%); }
-      .for-avatar2 { background: linear-gradient(135deg, #60a5fa 60%, #dbeafe 100%); }
-      .for-avatar3 { background: linear-gradient(135deg, #fbbf24 60%, #fef3c7 100%); }
-      .for-avatar4 { background: linear-gradient(135deg, #a78bfa 60%, #ede9fe 100%); }
-      .for-avatar5 { background: linear-gradient(135deg, #2dd4bf 60%, #ccfbf1 100%); }
-    </style>
-    <script>
-      // Волна для секции 'Для кого'
-      document.addEventListener('DOMContentLoaded', function() {
-        const list = document.querySelector('.debtmate-for-list');
-        if (!list) return;
-        const items = Array.from(list.querySelectorAll('li'));
-        items.forEach((li, idx) => {
-          li.addEventListener('mouseenter', () => {
-            // волна вправо
-            for (let i = idx; i < items.length; ++i) {
-              setTimeout(() => items[i].classList.add('wave'), (i-idx)*60);
-            }
-            // волна влево
-            for (let i = idx-1, d=1; i >= 0; --i,++d) {
-              setTimeout(() => items[i].classList.add('wave'), d*60);
-            }
-          });
-          li.addEventListener('mouseleave', () => {
-            items.forEach((el) => el.classList.remove('wave'));
-          });
-        });
-      });
-    </script>
-    <!-- CTA -->
-    <section class="flex justify-center mt-8">
-      <div class="w-full max-w-xl bg-white rounded-2xl shadow-2xl px-8 py-8 flex flex-col items-center gap-4">
-        <h2 class="text-2xl font-extrabold text-green-700 mb-1 text-center">🚀 Melde dich zum Betatest an</h2>
-        <p class="text-gray-700 mb-2 text-center">Werde einer der ersten Nutzer und hilf uns, die App noch besser zu machen.</p>
-        <a href="https://t.me/rafael_not_a_candy" target="_blank" rel="noopener noreferrer"
-           class="btn-primary neon-glow text-base px-6 py-3 shadow-lg hover:scale-105 transition-transform mt-2">
-          Ich möchte ForSeta ausprobieren
+  <main class="debtmate-page flex-1" id="main-content">
+    <section class="debtmate-hero">
+      <div class="debtmate-hero-copy">
+        <img src="assets/Forseta/Форсета_Logo.png" alt="Forseta" class="debtmate-logo">
+        <p class="debtmate-kicker">Glück liebt Ruhe. Geld liebt Klarheit.</p>
+        <h1>Forseta — Klarheit darüber, wer wem was schuldet.</h1>
+        <p class="debtmate-lead">Ein Produkt für persönliche Geldvereinbarungen: ohne Peinlichkeiten, vergessene Überweisungen oder Diskussionen in Chats.</p>
+        <a href="https://t.me/rafael_not_a_candy" target="_blank" rel="noopener noreferrer" class="debtmate-cta">
+          Kostenlos testen
         </a>
       </div>
+      <div class="debtmate-hero-panel" aria-hidden="true">
+        <div class="balance-card balance-card-main">
+          <span>Ann hat das Abendessen bezahlt</span>
+          <strong>+ 384 €</strong>
+        </div>
+        <div class="balance-card">
+          <span>Geschenk für Mark</span>
+          <strong>4 von 6</strong>
+        </div>
+        <div class="balance-card">
+          <span>Bis zum Zahltag</span>
+          <strong>12. Mai</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section">
+      <div class="trust-heading">
+        <h2>Bei Forseta geht es nicht um Schulden. Es geht um Vertrauen</h2>
+        <p>Wenn Geld und Beziehungen aufeinandertreffen, ist Klarheit bei Vereinbarungen wichtiger als der Betrag.</p>
+      </div>
+      <div class="moments-grid">
+        <article class="moment-card">
+          <div class="moment-icon">🍕</div>
+          <h3>Nach dem Restaurant</h3>
+          <blockquote>„Ich zahle jetzt — schickt mir euren Anteil später.“</blockquote>
+          <p>Niemand vergisst, wer die Rechnung übernommen hat.</p>
+        </article>
+        <article class="moment-card">
+          <div class="moment-icon">☕</div>
+          <h3>Freunde und „Kleinigkeiten“</h3>
+          <blockquote>„Ich habe dir das doch überwiesen … glaube ich?“</blockquote>
+          <p>Kleine Beträge geraten am schnellsten in Vergessenheit.</p>
+        </article>
+        <article class="moment-card">
+          <div class="moment-icon">🎁</div>
+          <h3>Zusammenlegen für ein Geschenk</h3>
+          <blockquote>„Wer hat noch nicht bezahlt?“</blockquote>
+          <p>Keine Tabellen, 120-Nachrichten-Chats oder unangenehme Erinnerungen mehr.</p>
+        </article>
+        <article class="moment-card">
+          <div class="moment-icon">💸</div>
+          <h3>Vor dem Zahltag</h3>
+          <blockquote>„Kannst du mir bis zum Zahltag aushelfen?“</blockquote>
+          <p>Gute Beziehungen sind wichtiger als unangenehme Gespräche über Geld.</p>
+        </article>
+        <article class="moment-card moment-card-wide">
+          <div class="moment-icon">🚗</div>
+          <h3>Notfälle</h3>
+          <blockquote>„Ich übernehme erst den Abschleppwagen / die Reparatur, das klären wir später.“</blockquote>
+          <p>In einem stressigen Moment willst du am wenigsten über Geld streiten.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="friends-bank-section">
+      <div class="friends-bank-content">
+        <div class="friends-bank-intro">
+          <p class="section-label">Ein unpopulärer Gedanke</p>
+          <h2>Manchmal ist es besser, sich Geld von Freunden zu leihen, als von einer Bank</h2>
+        </div>
+        <div class="friends-bank-copy">
+          <p>Wir haben von Kindheit an gelernt:</p>
+          <blockquote class="belief-quote">„Borg dir kein Geld von Freunden — du ruinierst die Beziehung.“</blockquote>
+          <p>Und daran ist etwas dran. Geld kann wirklich alles komplizierter machen.</p>
+          <p>Wir finden auch nicht, dass du deine finanziellen Probleme auf Menschen abschieben solltest, die dir nahestehen. Aber je mehr wir über finanzielle Beziehungen zwischen Menschen nachdenken, desto häufiger stellt sich eine merkwürdige Frage.</p>
+          <p class="question-text">Warum ist es normal, einer Bank Geld für Zinsen zu geben, während die Idee, jemandem, den man kennt, direkt zu helfen, fast verboten erscheint?</p>
+          <div class="bank-flow">
+            <p>Viele von uns legen ihr Geld gerne bei einer Bank an, um Zinsen zu verdienen. Gleichzeitig nehmen einige unserer Freunde einen Kredit auf — bei einer Bank, zu völlig anderen Bedingungen.</p>
+            <p>Am Ende entsteht ein Vermittler, der einen Teil der Risiken übernimmt und klare Regeln vorgibt. Dafür nimmt er seinen Anteil in Form von Zinsen — manchmal sehr hoch.</p>
+          </div>
+          <p class="thought-kicker">Und jetzt kommt ein kontroverser Gedanke:</p>
+          <p class="question-text question-text-final">wenn Menschen sich ohnehin gegenseitig mit Geld helfen, ist das Problem dann vielleicht nicht die Leihe zwischen Menschen selbst — sondern das Fehlen von klaren Regeln, Transparenz und Vertrauen?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mascots-section">
+      <div class="mascots-heading">
+        <h2>Lerne Finn und Debik kennen</h2>
+        <p>Forseta nervt nicht wegen Schulden. Forseta hilft, Vertrauen zu bewahren.</p>
+      </div>
+      <div class="mascot-grid">
+        <article class="mascot-card finn-card">
+          <div class="mascot-note">Vereinbarung gespeichert. Jetzt ist alles transparent.</div>
+          <div class="mascot-visual">
+            <img src="assets/Forseta/Fin_thinking_or_remember_calendar.png" alt="Finn" loading="lazy">
+            <span class="mascot-tool finn-tool">✓</span>
+          </div>
+          <div class="mascot-copy">
+            <span class="mascot-kicker">FINN</span>
+            <h3>Finn</h3>
+            <p class="mascot-role">Hüter der Vereinbarungen.</p>
+            <p>Sorgt dafür, dass nichts verloren geht: wer wem was schuldet, bis wann und zu welchen Bedingungen.</p>
+            <blockquote>„Lieber eine klare Vereinbarung als zehn ‚wir waren uns ja irgendwie einig‘.“</blockquote>
+          </div>
+        </article>
+
+        <article class="mascot-card debik-card">
+          <div class="mascot-note">Auf 4 Monate verteilt — das sind 625 €/Monat.</div>
+          <div class="mascot-visual">
+            <img src="assets/Forseta/Debik_Happy(one_paid).png" alt="Debik" loading="lazy">
+            <span class="mascot-tool debik-tool">2.500 € ÷ 4</span>
+          </div>
+          <div class="mascot-copy">
+            <span class="mascot-kicker">DEBIK</span>
+            <h3>Debik</h3>
+            <p class="mascot-role">Cleverer Rechenassistent.</p>
+            <p>Hilft, Ausgaben aufzuteilen, einen angenehmen Rückzahlungsplan zu finden und Chaos aus den Zahlen zu nehmen.</p>
+            <blockquote>„Wenn du entspannt rechnen kannst, warum streiten?“</blockquote>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="iou-builder-section">
+      <div class="iou-builder-heading">
+        <h2>Erstelle eine Schuldvereinbarung in 30 Sekunden</h2>
+        <p>Keine Schuldenvorlagen, keine „Du erinnerst dich doch, oder?“-Nachrichten, keine unangenehmen Erinnerungen. Nur eine Vereinbarung, die beide Seiten verstehen.</p>
+        <a href="https://t.me/rafael_not_a_candy" target="_blank" rel="noopener noreferrer" class="debtmate-cta">Jetzt testen</a>
+      </div>
+
+      <div class="iou-builder" id="iou-builder">
+        <div class="iou-form-panel">
+          <div class="form-step">
+            <span class="step-label">Schritt 1</span>
+            <h3>Wer schuldet wem?</h3>
+            <div class="choice-row" data-choice-group="direction">
+              <button type="button" class="choice-chip active" data-direction="Alex → Matthew">Ich habe Geld verliehen</button>
+              <button type="button" class="choice-chip" data-direction="Matthew → Alex">Jemand schuldet mir Geld</button>
+              <button type="button" class="choice-chip" data-direction="Alex ↔ Matthew">Wir teilen uns Ausgaben</button>
+            </div>
+            <label class="field-label" for="personName">Name der Person</label>
+            <input id="personName" class="iou-input" type="text" value="Matthew" placeholder="Zum Beispiel: Matthew">
+          </div>
+
+          <div class="form-step">
+            <span class="step-label">Schritt 2</span>
+            <h3>Betrag</h3>
+            <input id="iouAmount" class="iou-input amount-input" type="text" value="2.500 €" placeholder="2.500 €">
+            <label class="field-label" for="iouReason">Grund <span>optional</span></label>
+            <div class="choice-row reason-chips" data-choice-group="reason">
+              <button type="button" class="choice-chip" data-reason="Reise">Reise</button>
+              <button type="button" class="choice-chip" data-reason="Miete">Miete</button>
+              <button type="button" class="choice-chip" data-reason="Geschenk">Geschenk</button>
+              <button type="button" class="choice-chip" data-reason="Privates Geld">Privates Geld</button>
+              <button type="button" class="choice-chip active" data-reason="Berlin-Tickets">Sonstiges</button>
+            </div>
+            <input id="iouReason" class="iou-input" type="text" value="Berlin-Tickets" placeholder="Für Berlin-Tickets">
+          </div>
+
+          <div class="form-step">
+            <span class="step-label">Schritt 3</span>
+            <h3>Wann zurückzahlen?</h3>
+            <div class="choice-row" data-choice-group="returnDate">
+              <button type="button" class="choice-chip" data-return="In einer Woche">In einer Woche</button>
+              <button type="button" class="choice-chip active" data-return="30. Juni">Bis Monatsende</button>
+              <button type="button" class="choice-chip" data-return="Datum auswählen">Datum auswählen</button>
+            </div>
+          </div>
+
+          <div class="form-step">
+            <span class="step-label">Schritt 4</span>
+            <h3>Details der Vereinbarung</h3>
+            <div class="choice-row terms-chips">
+              <button type="button" class="choice-chip active" data-term="Aufteilung erlaubt">✓ Aufteilung erlaubt</button>
+              <button type="button" class="choice-chip active" data-term="Frühzeitig erinnern">✓ Frühzeitig erinnern</button>
+              <button type="button" class="choice-chip active" data-term="Keine Zinsen">✓ Keine Zinsen</button>
+              <button type="button" class="choice-chip active" data-term="Von beiden bestätigt">✓ Von beiden bestätigt</button>
+            </div>
+            <label class="field-label" for="iouComment">Kommentar</label>
+            <input id="iouComment" class="iou-input" type="text" value="Nach dem Zahltag zurückzahlen" placeholder="Nach dem Zahltag zurückzahlen">
+          </div>
+        </div>
+
+        <div class="iou-preview-panel" aria-live="polite">
+          <div class="preview-flip" id="agreementPreview">
+            <div class="preview-card preview-card-front">
+              <div class="preview-topline">
+                <span>Vereinbarung</span>
+                <span class="preview-status">Wartet auf Bestätigung</span>
+              </div>
+              <div class="preview-route" id="previewDirection">Alex → Matthew</div>
+              <div class="preview-amount" id="previewAmount">2.500 €</div>
+              <dl class="preview-details">
+                <div>
+                  <dt>Grund</dt>
+                  <dd id="previewReason">Berlin-Tickets</dd>
+                </div>
+                <div>
+                  <dt>Rückzahlung bis</dt>
+                  <dd id="previewReturn">30. Juni</dd>
+                </div>
+                <div>
+                  <dt>Kommentar</dt>
+                  <dd id="previewComment">Nach dem Zahltag zurückzahlen</dd>
+                </div>
+              </dl>
+              <div class="preview-terms">
+                <span>Bedingungen</span>
+                <ul id="previewTerms">
+                  <li>✓ Aufteilung erlaubt</li>
+                  <li>✓ Frühzeitig erinnern</li>
+                  <li>✓ Keine Zinsen</li>
+                  <li>✓ Von beiden bestätigt</li>
+                </ul>
+              </div>
+              <button type="button" class="preview-link-box" id="showCounterpartyPreview" aria-label="Zeigen, wie die andere Seite die Vereinbarung sieht">
+                <span>So sieht es die andere Seite</span>
+                <strong>Bildschirm der anderen Seite zeigen</strong>
+              </button>
+              <p class="preview-microcopy">Beide Seiten sehen dieselben Bedingungen — kein „Das habe ich nie gesagt“ mehr.</p>
+            </div>
+
+            <div class="preview-card preview-card-back" aria-hidden="true">
+              <div class="preview-topline">
+                <span>Bildschirm der anderen Seite</span>
+                <span class="preview-status">Bestätigung nötig</span>
+              </div>
+              <div class="preview-route" id="counterpartyDirection">Matthew schuldet Alex</div>
+              <div class="preview-amount" id="counterpartyAmount">2.500 €</div>
+              <dl class="preview-details">
+                <div>
+                  <dt id="counterpartyPersonLabel">Rückzahlung an</dt>
+                  <dd id="counterpartyPerson">Alex</dd>
+                </div>
+                <div>
+                  <dt>Wofür</dt>
+                  <dd id="counterpartyReason">Berlin-Tickets</dd>
+                </div>
+                <div>
+                  <dt>Fällig</dt>
+                  <dd id="counterpartyReturn">30. Juni</dd>
+                </div>
+                <div>
+                  <dt>Kommentar</dt>
+                  <dd id="counterpartyComment">Nach dem Zahltag zurückzahlen</dd>
+                </div>
+              </dl>
+              <div class="preview-terms">
+                <span>Zu bestätigende Bedingungen</span>
+                <ul id="counterpartyTerms">
+                  <li>✓ Aufteilung erlaubt</li>
+                  <li>✓ Frühzeitig erinnern</li>
+                  <li>✓ Keine Zinsen</li>
+                  <li>✓ Von beiden bestätigt</li>
+                </ul>
+              </div>
+              <div class="counterparty-confirm-box">
+                <span>Matthew sieht dieselben Bedingungen und bestätigt sie mit einem Tipp.</span>
+                <strong>Vereinbarung bestätigen</strong>
+              </div>
+              <button type="button" class="return-preview-button" id="returnOwnerPreview">Zurück zu deinem Bildschirm</button>
+            </div>
+          </div>
+
+          <div class="conversion-card">
+            <div class="ready-line">✓ Deine Schuldvereinbarung ist fertig</div>
+            <a href="https://t.me/rafael_not_a_candy" target="_blank" rel="noopener noreferrer" class="debtmate-cta">Sei einer der Ersten, der Forseta testet</a>
+            <p>Erstellt in: <strong id="elapsedTime">24 Sekunden</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="conversation-section" id="debt-conversation">
+      <div class="conversation-heading">
+        <h2>Das Schwierigste an einer Schuld ist das Gespräch darüber</h2>
+        <p>Jemanden an Geld zu erinnern, kann unangenehm sein. Forseta hilft dir, ruhig und auf Augenhöhe zu sprechen.</p>
+      </div>
+
+      <div class="conversation-story">
+        <div class="drafts-card">
+          <span class="story-label">Wenn du es selbst schreibst</span>
+          <div class="draft-focus">
+            <div class="draft-line">
+              <p id="hesitationDraft" aria-live="polite">Du schuldest mir das schon ewig.</p>
+            </div>
+          </div>
+          <div class="draft-input-shell">
+            <span>Nachricht</span>
+            <i aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M5 12h13"></path>
+                <path d="m13 7 5 5-5 5"></path>
+              </svg>
+            </i>
+          </div>
+        </div>
+
+        <div class="finn-message-card">
+          <span class="story-label">Danach</span>
+          <div class="notification-card">
+            <div class="finn-message-top">
+              <img src="assets/Forseta/Fin_rating_90-100_relax.png" alt="Finn">
+              <div>
+                <strong>Forseta</strong>
+                <span>Finn · jetzt</span>
+              </div>
+            </div>
+            <p>Kurze Erinnerung: Du schuldest Mark noch Geld. Wenn es gerade nicht passt, finden wir gemeinsam eine Lösung — ich habe dir ein paar Möglichkeiten vorgeschlagen, die Rückzahlung neu zu strukturieren.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="personal-message-note">Oder wir helfen dir, eine persönliche Nachricht für deine Situation zu formulieren.</p>
+
+      <div class="conversation-simulator" id="conversation-simulator">
+        <div class="scenario-panel">
+          <h3>Was ist passiert?</h3>
+          <div class="scenario-list">
+            <button type="button" class="scenario-card active" data-scenario="forgot">Ein Freund hat vergessen zu zahlen</button>
+            <button type="button" class="scenario-card" data-scenario="overdue">Zahlung überfällig</button>
+            <button type="button" class="scenario-card" data-scenario="missing">Die Person ist verschwunden</button>
+            <button type="button" class="scenario-card" data-scenario="schedule">Ein neuer Zeitplan ist nötig</button>
+            <button type="button" class="scenario-card" data-scenario="soft">Ich möchte eine sanfte Erinnerung</button>
+            <button type="button" class="scenario-card" data-scenario="formal">Ich muss formeller sein</button>
+            <button type="button" class="scenario-card" data-scenario="partners">Gemeinsame Ausgaben sind chaotisch geworden</button>
+          </div>
+        </div>
+
+        <div class="chat-preview-panel">
+          <div class="chat-card">
+            <div class="chat-topline">
+              <span id="chatScenarioTitle">Ein Freund hat vergessen zu zahlen</span>
+              <span>Forsetas Formulierung</span>
+            </div>
+
+            <div class="tone-selector" aria-label="Ton der Nachricht">
+              <button type="button" class="tone-chip active" data-tone="friendly">Sanft</button>
+              <button type="button" class="tone-chip" data-tone="neutral">Neutral</button>
+              <button type="button" class="tone-chip" data-tone="firm">Bestimmt</button>
+            </div>
+
+            <div class="chat-before-after">
+              <div class="message-block before-message">
+                <span>Vorher</span>
+                <p id="beforeMessage">Du schuldest mir das schon ewig.</p>
+              </div>
+              <div class="message-block after-message">
+                <span>Danach</span>
+                <p id="afterMessage">Hallo! Kurze Erinnerung an unsere Vereinbarung. Wann würde es dir passen, zurückzuzahlen?</p>
+              </div>
+            </div>
+
+            <div class="payment-plan-card" id="paymentPlanCard" hidden>
+              <span>Forseta schlägt vor</span>
+              <strong>1.250 €/Monat × 4 Monate</strong>
+              <p>Statt 5.000 € auf einmal.</p>
+            </div>
+
+            <button type="button" class="rewrite-button" id="rewriteButton">Ruhiger formulieren</button>
+
+            <div class="why-card">
+              <h4>Warum es funktioniert</h4>
+              <p id="whyText">Ein ruhiger Ton ohne Vorwürfe = weniger Verteidigung und eine bessere Chance auf eine Einigung.</p>
+            </div>
+          </div>
+
+          <p class="conversation-positioning">Forseta „jagt kein Geld“. Forseta hilft, Beziehungen zu bewahren, auch wenn Geldgespräche unangenehm sind.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-section" id="agreement-journey">
+      <div class="journey-heading">
+        <h2>Von „Ich überweise es dir später“ bis „erledigt“ — ohne Chaos</h2>
+        <p>Jede Vereinbarung folgt einem klaren Weg. Keine verlorenen Nachrichten, unangenehmen Erinnerungen oder „Ich dachte, wir hätten etwas anderes vereinbart“.</p>
+      </div>
+
+      <div class="journey-toggle" aria-label="Situation">
+        <button type="button" class="journey-chip active" data-journey="friends">Freunde</button>
+        <button type="button" class="journey-chip" data-journey="partners">Paare</button>
+        <button type="button" class="journey-chip" data-journey="shared">Gemeinsame Ausgaben</button>
+        <button type="button" class="journey-chip" data-journey="rent">Miete</button>
+      </div>
+
+      <div class="journey-timeline" aria-live="polite">
+        <div class="journey-line" aria-hidden="true">
+          <span class="journey-line-fill"></span>
+        </div>
+
+        <article class="journey-step">
+          <div class="journey-icon">🤝</div>
+          <div class="journey-card">
+            <span class="journey-step-label">1</span>
+            <h3 id="journeyTitle1">Vereinbarung erstellt</h3>
+            <p id="journeyText1">Alex hat Matthew 2.500 € für eine Reise geliehen.</p>
+            <div class="journey-mini amount-mini">
+              <strong id="journeyAmount1">2.500 €</strong>
+              <span id="journeyMeta1">Rückzahlung bis 30. Juni</span>
+            </div>
+            <small id="journeySmall1">Alles beginnt mit einer einfachen Vereinbarung.</small>
+          </div>
+        </article>
+
+        <article class="journey-step">
+          <div class="journey-icon">✓✓</div>
+          <div class="journey-card">
+            <span class="journey-step-label">2</span>
+            <h3 id="journeyTitle2">Beide Seiten haben die Bedingungen bestätigt</h3>
+            <p id="journeyText2">Die Bedingungen werden für alle Beteiligten identisch gespeichert.</p>
+            <div class="journey-mini chat-mini" id="journeyMeta2">✓ Matthew hat die Vereinbarung bestätigt</div>
+            <small id="journeySmall2">Kein „Das habe ich nie gesagt“ mehr.</small>
+          </div>
+        </article>
+
+        <article class="journey-step">
+          <div class="journey-icon">🔔</div>
+          <div class="journey-card">
+            <span class="journey-step-label">3</span>
+            <h3 id="journeyTitle3">Eine ruhige Erinnerung</h3>
+            <p id="journeyText3">Forseta schlägt eine ruhige Formulierung vor.</p>
+            <div class="journey-mini bubble-mini" id="journeyMeta3">Hallo 😊 Kurze Erinnerung an unsere Vereinbarung.</div>
+            <small id="journeySmall3">Forseta hilft dir, ohne Konflikt zu erinnern.</small>
+          </div>
+        </article>
+
+        <article class="journey-step">
+          <div class="journey-icon">◐</div>
+          <div class="journey-card">
+            <span class="journey-step-label">4</span>
+            <h3 id="journeyTitle4">Teilweise Rückzahlung</h3>
+            <p id="journeyText4">Ein angenehmer Plan ist besser als angespanntes Schweigen.</p>
+            <div class="journey-mini progress-mini">
+              <div class="progress-copy"><strong id="journeyMeta4">1.250 € von 2.500 €</strong><span id="journeyNote4">Verbleibend: 1.250 €</span></div>
+              <div class="journey-progress"><span></span></div>
+            </div>
+            <small id="journeySmall4">Du musst nicht alles auf einmal zurückzahlen.</small>
+          </div>
+        </article>
+
+        <article class="journey-step">
+          <div class="journey-icon">✓</div>
+          <div class="journey-card">
+            <span class="journey-step-label">5</span>
+            <h3 id="journeyTitle5">Vereinbarung abgeschlossen</h3>
+            <p id="journeyText5">Alles ist erledigt. Keine Anspannung mehr.</p>
+            <div class="journey-mini closed-mini">✓ Abgeschlossen</div>
+            <small id="journeySmall5">Beziehungen sind wichtiger als unangenehme Gespräche.</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="freelance-section">
+      <div class="freelance-heading">
+        <span class="freelance-label">Für Menschen, die auf Vertrauen setzen</span>
+        <h2>Für Freelancer und Selbstständige</h2>
+        <p>Wenn Arbeit auf Vertrauen aufbaut, ist Klarheit noch wichtiger.</p>
+      </div>
+
+      <div class="freelance-hero-card">
+        <div class="freelance-scenario-copy">
+          <h3>„Der Kunde sagte: ‚Ich zahle später‘“</h3>
+          <p>Wenn es für die Buchhaltung noch zu „menschlich“ ist, hilft Forseta, den Überblick zu behalten.</p>
+        </div>
+        <div class="project-payment-card">
+          <div class="project-payment-top">
+            <span>Website-Redesign</span>
+            <strong>7.500 €</strong>
+          </div>
+          <p>Teilzahlungen</p>
+          <div class="payment-stages">
+            <div><span>50%</span><strong>erhalten ✓</strong></div>
+            <div><span>25%</span><strong>fällig am 30. Juni</strong></div>
+            <div><span>25%</span><strong>fällig am 30. Juli</strong></div>
+          </div>
+          <small>Statt verlorener Nachrichten und unangenehmer Erinnerungen.</small>
+        </div>
+      </div>
+
+      <div class="freelance-pain-grid">
+        <article class="freelance-pain-card">
+          <span class="pain-kicker">Aufgeschobene Zahlung</span>
+          <h3>„Wir rechnen nach dem Projekt ab“</h3>
+          <p>Forseta hilft, die Bedingungen festzuhalten:</p>
+          <ul>
+            <li>✓ Betrag</li>
+            <li>✓ Frist</li>
+            <li>✓ Zahlungsschritte</li>
+          </ul>
+        </article>
+
+        <article class="freelance-pain-card">
+          <span class="pain-kicker">Teilzahlungen</span>
+          <h3>„Ich kann jetzt nur einen Teil zahlen“</h3>
+          <div class="freelance-progress-card">
+            <div class="freelance-progress-copy"><strong>4.000 € / 7.500 €</strong><span>Verbleibend: 3.500 €</span></div>
+            <div class="freelance-progress"><span></span></div>
+          </div>
+          <p>Du siehst, was bezahlt wurde und was noch offen ist.</p>
+        </article>
+
+        <article class="freelance-pain-card followup-card">
+          <span class="pain-kicker">Unangenehme Erinnerungen</span>
+          <h3>„Es ist unangenehm zu erinnern“</h3>
+          <div class="followup-example">
+            <div>
+              <span>Vorher</span>
+              <p>Hey … ich wollte nur wegen der Zahlung fragen …</p>
+            </div>
+            <div>
+              <span>Danach</span>
+              <p>Kurze Erinnerung an unsere Vereinbarung. Falls sich der Zeitplan geändert hat, können wir den Plan aktualisieren.</p>
+            </div>
+          </div>
+          <strong>Professionell, ohne Druck.</strong>
+        </article>
+      </div>
+
+      <p class="freelance-killer-line">Nicht jeder Kunde ist eine Rechnung. Manchmal ist es einfach eine menschliche Vereinbarung.</p>
     </section>
   </main>
-  <footer class="footer-fixed text-center py-6 border-t w-full bg-white/90 flex-none px-0">
-    <p class="text-sm">© 2026 ForSeta<br>Ehrlich und bequem – einfach und zuverlässig.</p>
-  </footer>
+
   <style>
-    @media (orientation: portrait) and (max-width: 900px) {
-      #rotateOverlay {
-        display: flex;
-      }
+    body {
+      background: #FDFDFD;
     }
-    #rotateOverlay {
-      display: none;
-      position: fixed;
-      z-index: 9999;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(20,20,30,0.92);
+    .glass-header {
+      box-shadow: 0 8px 48px rgba(6, 47, 190, 0.14), 0 2px 8px rgba(253, 253, 253, 0.85);
+    }
+    .mobile-header-toggle {
+      border-color: rgba(9, 63, 238, 0.18);
+      background: rgba(253, 253, 253, 0.92);
+      box-shadow: 0 8px 24px rgba(6, 47, 190, 0.14);
+    }
+    .mobile-header-toggle span {
+      background: #093FEE;
+    }
+    body.mobile-header-open .mobile-header-toggle span {
+      background: #093FEE;
+    }
+    .debtmate-page {
+      color: #080809;
+      padding: 0;
+    }
+    .debtmate-hero,
+    .trust-section,
+    .friends-bank-section,
+    .mascots-section,
+    .iou-builder-section,
+    .conversation-section,
+    .journey-section,
+    .freelance-section {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .debtmate-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.72fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 5rem 0 4rem;
+      min-height: 620px;
+    }
+    .debtmate-logo {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      border-radius: 26px;
+      box-shadow: 0 18px 48px rgba(9, 63, 238, 0.18);
+      margin-bottom: 1.8rem;
+    }
+    .debtmate-kicker {
+      color: #093FEE;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+    .debtmate-hero h1,
+    .trust-heading h2 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      letter-spacing: 0;
+      color: #080809;
+    }
+    .debtmate-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      line-height: 0.98;
+      font-weight: 900;
+      max-width: 850px;
+      margin-bottom: 1.45rem;
+    }
+    .debtmate-lead {
+      max-width: 660px;
+      color: #A3A7B2;
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+    .debtmate-cta {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
-      color: #fff;
-      font-size: 1.3rem;
+      min-height: 3.4rem;
+      padding: 0 1.55rem;
+      border-radius: 0.8rem;
+      background: #093FEE;
+      color: #FDFDFD;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 16px 34px rgba(9, 63, 238, 0.24);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .debtmate-cta:hover {
+      transform: translateY(-2px);
+      background: #062FBE;
+      box-shadow: 0 18px 42px rgba(6, 47, 190, 0.3);
+    }
+    .debtmate-hero-panel {
+      display: grid;
+      gap: 1rem;
+      padding: 1.1rem;
+      border: 1px solid rgba(9, 63, 238, 0.14);
+      border-radius: 1.5rem;
+      background: linear-gradient(180deg, rgba(253, 253, 253, 0.9), rgba(9, 63, 238, 0.08));
+      box-shadow: 0 28px 70px rgba(6, 47, 190, 0.16);
+    }
+    .balance-card {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      min-height: 82px;
+      padding: 1.1rem;
+      border-radius: 1rem;
+      background: #FDFDFD;
+      color: #A3A7B2;
+      box-shadow: 0 10px 28px rgba(6, 47, 190, 0.08);
+    }
+    .balance-card strong {
+      color: #093FEE;
+      font-size: 1.2rem;
+      white-space: nowrap;
+    }
+    .balance-card-main {
+      min-height: 112px;
+      background: linear-gradient(180deg, #062FBE, #093FEE);
+      color: #FDFDFD;
+    }
+    .balance-card-main strong {
+      color: #FDFDFD;
+      font-size: 1.55rem;
+    }
+    .trust-section {
+      padding: 1rem 0 5rem;
+    }
+    .trust-heading {
+      max-width: 820px;
+      margin-bottom: 2rem;
+    }
+    .trust-heading h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.08;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+    .trust-heading p {
+      color: #A3A7B2;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.65;
+    }
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .moment-card {
+      min-height: 230px;
+      padding: 1.35rem;
+      border-radius: 1rem;
+      background: #FDFDFD;
+      box-shadow: 0 16px 38px rgba(6, 47, 190, 0.08);
+      border: 1px solid rgba(8, 8, 9, 0.07);
+    }
+    .moment-card-wide {
+      grid-column: span 2;
+      min-height: 190px;
+    }
+    .moment-icon {
+      font-size: 2rem;
+      margin-bottom: 0.9rem;
+    }
+    .moment-card h3 {
       font-family: 'Montserrat', 'Inter', sans-serif;
-      text-align: center;
-      pointer-events: all;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #080809;
+      margin-bottom: 0.65rem;
     }
-    #rotateOverlay .rotate-icon {
-      font-size: 3.2rem;
+    .moment-card blockquote {
+      color: #093FEE;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.4;
+      margin: 0 0 1rem;
+    }
+    .moment-card p {
+      color: #A3A7B2;
+      line-height: 1.6;
+    }
+    .friends-bank-section {
+      padding: 0 0 5rem;
+    }
+    .friends-bank-content {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.64fr) minmax(390px, 1fr);
+      gap: clamp(1.4rem, 4vw, 3rem);
+      align-items: start;
+      border-radius: 1.2rem;
+      padding: clamp(1.3rem, 4vw, 3rem);
+      background:
+        linear-gradient(90deg, rgba(9, 63, 238, 0.055), transparent 38%),
+        #FDFDFD;
+      border: 1px solid rgba(9, 63, 238, 0.12);
+      box-shadow: 0 26px 70px rgba(6, 47, 190, 0.1);
+    }
+    .friends-bank-intro {
+      position: sticky;
+      top: 1rem;
+    }
+    .section-label {
+      color: #093FEE;
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .friends-bank-content h2 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0;
+      color: #080809;
+      max-width: 520px;
+    }
+    .friends-bank-copy {
+      display: grid;
+      gap: 0.95rem;
+      font-size: 1.05rem;
+      line-height: 1.72;
+      color: #4C5261;
+    }
+    .belief-quote {
+      margin: 0;
+      border-left: 4px solid #093FEE;
+      border-radius: 0.8rem;
+      padding: 1rem 1.1rem;
+      background: rgba(9, 63, 238, 0.07);
+      color: #080809;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .question-text {
+      color: #093FEE;
+      font-size: clamp(1.22rem, 2.2vw, 1.65rem);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+    .bank-flow {
+      display: grid;
+      gap: 0.8rem;
+      margin: 0.2rem 0;
+      padding: 1.1rem 1.2rem;
+      border-radius: 1rem;
+      background: #F5F7FC;
+      border: 1px solid rgba(8, 8, 9, 0.06);
+    }
+    .thought-kicker {
+      color: #080809;
+      font-weight: 900;
+      margin-top: 0.2rem;
+    }
+    .question-text-final {
+      padding: 1.1rem 1.2rem;
+      border-radius: 1rem;
+      background: linear-gradient(180deg, #062FBE, #093FEE);
+      color: #FDFDFD;
+      box-shadow: 0 18px 42px rgba(6, 47, 190, 0.18);
+    }
+    .mascots-section {
+      padding: 0 0 5.5rem;
+    }
+    .mascots-heading {
+      max-width: 780px;
+      margin-bottom: 2rem;
+    }
+    .mascots-heading h2 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: 0;
+      color: #080809;
+      margin-bottom: 0.9rem;
+    }
+    .mascots-heading p {
+      color: #A3A7B2;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.65;
+    }
+    .mascot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .mascot-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 640px;
+      border: 1px solid rgba(9, 63, 238, 0.12);
+      border-radius: 1.2rem;
+      background: #FDFDFD;
+      box-shadow: 0 22px 56px rgba(6, 47, 190, 0.11);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .mascot-card:hover {
+      border-color: rgba(9, 63, 238, 0.28);
+      box-shadow: 0 30px 70px rgba(6, 47, 190, 0.18);
+      transform: perspective(900px) rotateX(1.2deg) rotateY(-1.2deg) translateY(-3px);
+    }
+    .debik-card:hover {
+      transform: perspective(900px) rotateX(1deg) rotateY(1.4deg) translateY(-3px);
+    }
+    .mascot-note {
+      position: absolute;
+      top: 1.1rem;
+      right: 1.1rem;
+      z-index: 3;
+      max-width: 260px;
+      border: 1px solid rgba(9, 63, 238, 0.18);
+      border-radius: 0.75rem;
+      background: #FDFDFD;
+      color: #080809;
+      font-weight: 900;
+      line-height: 1.35;
+      opacity: 0;
+      padding: 0.85rem 0.95rem;
+      box-shadow: 0 16px 38px rgba(6, 47, 190, 0.16);
+      transform: translateY(-8px) rotate(1deg);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .mascot-card:hover .mascot-note {
+      opacity: 1;
+      transform: translateY(0) rotate(1deg);
+    }
+    .mascot-visual {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 330px;
+      padding: 1.4rem 1.4rem 0;
+      background: linear-gradient(180deg, rgba(9, 63, 238, 0.08), rgba(253, 253, 253, 0));
+    }
+    .mascot-visual img {
+      width: min(78%, 330px);
+      height: 320px;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 18px 24px rgba(6, 47, 190, 0.16));
+      transition: transform 0.28s ease, filter 0.28s ease;
+    }
+    .mascot-card:hover .mascot-visual img {
+      filter: drop-shadow(0 22px 30px rgba(6, 47, 190, 0.22));
+    }
+    .finn-card:hover .mascot-visual img {
+      animation: finn-steady 1.5s ease-in-out infinite;
+    }
+    .debik-card:hover .mascot-visual img {
+      animation: debik-calm-bounce 1.4s ease-in-out infinite;
+    }
+    @keyframes finn-steady {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      45% { transform: translateY(-3px) rotate(-0.7deg); }
+    }
+    @keyframes debik-calm-bounce {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(-5px); }
+    }
+    .mascot-tool {
+      position: absolute;
+      left: 1.35rem;
+      bottom: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 3.1rem;
+      min-height: 2.55rem;
+      border-radius: 0.7rem;
+      background: #093FEE;
+      color: #FDFDFD;
+      font-weight: 900;
+      opacity: 0;
+      transform: translateY(10px);
+      box-shadow: 0 12px 24px rgba(9, 63, 238, 0.24);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .debik-tool {
+      min-width: 7.2rem;
+      padding-inline: 0.85rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .mascot-card:hover .mascot-tool {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .mascot-copy {
+      padding: 1.35rem;
+    }
+    .mascot-kicker {
+      display: block;
+      color: #093FEE;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.45rem;
+    }
+    .mascot-copy h3 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      color: #080809;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 0.45rem;
+    }
+    .mascot-role {
+      color: #080809;
+      font-weight: 900;
+      margin-bottom: 0.6rem;
+    }
+    .mascot-copy p:not(.mascot-role) {
+      color: #A3A7B2;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .mascot-copy blockquote {
+      margin: 0 0 1.1rem;
+      border-left: 4px solid #093FEE;
+      color: #080809;
+      font-weight: 900;
+      line-height: 1.45;
+      padding-left: 0.85rem;
+    }
+    .mascot-link {
+      color: #093FEE;
+      font-weight: 900;
+      text-decoration: none;
+    }
+    .mascot-link:hover {
+      color: #062FBE;
+    }
+    .iou-builder-section {
+      padding: 0 0 5.5rem;
+    }
+    .iou-builder-heading {
+      max-width: 880px;
+      margin-bottom: 2rem;
+    }
+    .iou-builder-heading h2 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: 0;
+      color: #080809;
+      margin-bottom: 1rem;
+    }
+    .iou-builder-heading p {
+      max-width: 780px;
+      color: #A3A7B2;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.65;
+      margin-bottom: 1.35rem;
+    }
+    .iou-builder {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(360px, 0.92fr);
+      gap: 1.1rem;
+      align-items: start;
+      border: 1px solid rgba(9, 63, 238, 0.12);
+      border-radius: 1.25rem;
+      padding: 1rem;
+      background: linear-gradient(180deg, rgba(253, 253, 253, 0.96), rgba(9, 63, 238, 0.06));
+      box-shadow: 0 28px 70px rgba(6, 47, 190, 0.12);
+    }
+    .iou-form-panel,
+    .iou-preview-panel {
+      border-radius: 1rem;
+    }
+    .iou-form-panel {
+      display: grid;
+      gap: 0.9rem;
+    }
+    .form-step {
+      padding: 1.1rem;
+      border-radius: 1rem;
+      background: #FDFDFD;
+      border: 1px solid rgba(8, 8, 9, 0.07);
+      box-shadow: 0 12px 28px rgba(6, 47, 190, 0.07);
+    }
+    .step-label {
+      display: inline-flex;
+      margin-bottom: 0.55rem;
+      color: #093FEE;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .form-step h3 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      color: #080809;
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-bottom: 0.8rem;
+    }
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+    .choice-chip {
+      border: 1px solid rgba(9, 63, 238, 0.18);
+      border-radius: 999px;
+      background: #FDFDFD;
+      color: #080809;
+      cursor: pointer;
+      font-weight: 800;
+      line-height: 1.2;
+      padding: 0.62rem 0.82rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .choice-chip:hover,
+    .choice-chip.active {
+      background: #093FEE;
+      border-color: #093FEE;
+      color: #FDFDFD;
+      box-shadow: 0 10px 22px rgba(9, 63, 238, 0.18);
+      transform: translateY(-1px);
+    }
+    .field-label {
+      display: block;
+      color: #A3A7B2;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+    }
+    .field-label span {
+      font-weight: 600;
+    }
+    .iou-input {
+      width: 100%;
+      min-height: 3.1rem;
+      border: 1px solid rgba(8, 8, 9, 0.1);
+      border-radius: 0.85rem;
+      background: #FDFDFD;
+      color: #080809;
+      font-weight: 800;
+      outline: none;
+      padding: 0 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .iou-input:focus {
+      border-color: #093FEE;
+      box-shadow: 0 0 0 4px rgba(9, 63, 238, 0.1);
+    }
+    .amount-input {
+      min-height: 4.15rem;
+      color: #093FEE;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 0.9rem;
+    }
+    .iou-preview-panel {
+      position: sticky;
+      top: 1rem;
+      display: grid;
+      gap: 1rem;
+      align-self: start;
+    }
+    .preview-flip,
+    .preview-card,
+    .conversion-card {
+      border-radius: 1.15rem;
+    }
+    .preview-flip {
+      display: grid;
+      perspective: 1400px;
+    }
+    .preview-card {
+      grid-area: 1 / 1;
+      padding: clamp(1.25rem, 3vw, 1.8rem);
+      background: linear-gradient(180deg, #062FBE, #093FEE);
+      color: #FDFDFD;
+      overflow: hidden;
+      backface-visibility: hidden;
+      box-shadow: 0 22px 56px rgba(6, 47, 190, 0.16);
+      transition: transform 0.62s cubic-bezier(0.2, 0.72, 0.2, 1), box-shadow 0.28s;
+    }
+    .preview-card-front {
+      pointer-events: auto;
+    }
+    .preview-card-back {
+      background: linear-gradient(180deg, #FDFDFD 0%, #EEF4FF 100%);
+      border: 1px solid rgba(9, 63, 238, 0.14);
+      color: #080809;
+      pointer-events: none;
+      transform: rotateY(180deg);
+    }
+    .preview-card-back .preview-topline,
+    .preview-card-back .preview-details dt,
+    .preview-card-back .preview-terms span,
+    .preview-card-back .preview-microcopy {
+      color: #6D7280;
+    }
+    .preview-card-back .preview-status {
+      background: rgba(9, 63, 238, 0.1);
+      color: #093FEE;
+    }
+    .preview-card-back .preview-details div {
+      border-bottom-color: rgba(9, 63, 238, 0.12);
+    }
+    .preview-card-back .preview-amount {
+      color: #093FEE;
+    }
+    .preview-flip.is-flipped .preview-card-front {
+      pointer-events: none;
+      transform: rotateY(-180deg);
+    }
+    .preview-flip.is-flipped .preview-card-back {
+      pointer-events: auto;
+      transform: rotateY(0deg);
+    }
+    .preview-flip.preview-pulse {
+      animation: preview-pulse 0.42s ease;
+    }
+    @keyframes preview-pulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.012); }
+      100% { transform: scale(1); }
+    }
+    .preview-topline,
+    .preview-details div,
+    .preview-link-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+    .preview-topline {
+      color: rgba(253, 253, 253, 0.76);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .preview-status {
+      border-radius: 999px;
+      background: rgba(253, 253, 253, 0.14);
+      color: #FDFDFD;
+      letter-spacing: 0;
+      padding: 0.45rem 0.65rem;
+      text-transform: none;
+    }
+    .preview-route {
+      font-size: clamp(1.15rem, 2.4vw, 1.55rem);
+      font-weight: 900;
+      margin-bottom: 0.45rem;
+    }
+    .preview-amount {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(3rem, 8vw, 5.8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      margin-bottom: 1.5rem;
+    }
+    .preview-details {
+      display: grid;
+      gap: 0.65rem;
+      margin: 0 0 1.1rem;
+    }
+    .preview-details div {
+      border-bottom: 1px solid rgba(253, 253, 253, 0.16);
+      padding-bottom: 0.65rem;
+    }
+    .preview-details dt,
+    .preview-terms span,
+    .preview-link-box span {
+      color: rgba(253, 253, 253, 0.68);
+      font-weight: 800;
+    }
+    .preview-details dd {
+      margin: 0;
+      text-align: right;
+      font-weight: 900;
+    }
+    .preview-terms {
+      margin-bottom: 1.15rem;
+    }
+    .preview-terms ul {
+      display: grid;
+      gap: 0.35rem;
+      margin: 0.6rem 0 0;
+      padding: 0;
+    }
+    .preview-terms li {
+      list-style: none;
+      font-weight: 800;
+    }
+    .preview-link-box {
+      width: 100%;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(253, 253, 253, 0.18);
+      background: rgba(253, 253, 253, 0.12);
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+      text-align: left;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+    }
+    .preview-link-box:hover {
+      background: rgba(253, 253, 253, 0.18);
+      border-color: rgba(253, 253, 253, 0.32);
+      transform: translateY(-1px);
+    }
+    .preview-link-box strong {
+      overflow-wrap: anywhere;
+      text-align: right;
+    }
+    .counterparty-confirm-box {
+      display: grid;
+      gap: 0.55rem;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(9, 63, 238, 0.14);
+      background: #FDFDFD;
+      box-shadow: 0 12px 28px rgba(6, 47, 190, 0.08);
+      margin-bottom: 0.9rem;
+      padding: 0.95rem 1rem;
+    }
+    .counterparty-confirm-box span {
+      color: #6D7280;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+    .counterparty-confirm-box strong {
+      color: #093FEE;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-weight: 900;
+    }
+    .return-preview-button {
+      width: 100%;
+      min-height: 3rem;
+      border: 1px solid rgba(9, 63, 238, 0.18);
+      border-radius: 0.9rem;
+      background: rgba(9, 63, 238, 0.08);
+      color: #093FEE;
+      cursor: pointer;
+      font-weight: 900;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .return-preview-button:hover {
+      background: rgba(9, 63, 238, 0.13);
+      transform: translateY(-1px);
+    }
+    .preview-microcopy {
+      color: rgba(253, 253, 253, 0.8);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .conversion-card {
+      padding: 1.15rem;
+      border: 1px solid rgba(9, 63, 238, 0.12);
+      background: #FDFDFD;
+      box-shadow: 0 22px 56px rgba(6, 47, 190, 0.16);
+    }
+    .ready-line {
+      color: #093FEE;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 900;
+      margin-bottom: 0.85rem;
+    }
+    .conversion-card p {
+      color: #A3A7B2;
+      font-size: 0.95rem;
+      margin-top: 0.85rem;
+    }
+    .conversion-card strong {
+      color: #080809;
+    }
+    .conversation-section {
+      padding: 0 0 5.5rem;
+    }
+    .conversation-heading {
+      max-width: 880px;
+      margin-bottom: 2rem;
+    }
+    .conversation-heading h2 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: 0;
+      color: #080809;
+      margin-bottom: 1rem;
+    }
+    .conversation-heading p {
+      max-width: 760px;
+      color: #A3A7B2;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.65;
+    }
+    .conversation-story {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(320px, 1.08fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .drafts-card,
+    .finn-message-card {
+      border: 1px solid rgba(8, 8, 9, 0.07);
+      border-radius: 1rem;
+      background: #FDFDFD;
+      box-shadow: 0 14px 34px rgba(6, 47, 190, 0.08);
+      padding: clamp(1.05rem, 3vw, 1.55rem);
+    }
+    .story-label {
+      display: block;
+      color: #093FEE;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.9rem;
+      text-transform: uppercase;
+    }
+    .drafts-card {
+      display: grid;
+      align-content: center;
+      gap: 1rem;
+      background: linear-gradient(180deg, rgba(253, 253, 253, 0.98), rgba(247, 248, 252, 0.92));
+      overflow: hidden;
+    }
+    .draft-focus {
+      position: relative;
+      min-height: 8.6rem;
+      display: grid;
+      place-items: center start;
+    }
+    .draft-line {
+      justify-self: start;
+      max-width: min(100%, 28rem);
+      border: 1px solid rgba(8, 8, 9, 0.06);
+      border-radius: 1.2rem;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 12px 30px rgba(6, 47, 190, 0.07);
+      padding: 1rem 1.1rem;
+      transform: translateY(0);
+    }
+    .draft-line p {
+      color: #080809;
+      display: inline-block;
+      font-weight: 900;
+      line-height: 1.45;
+      margin-bottom: 0;
+      position: relative;
+      white-space: nowrap;
+      min-height: 1.45em;
+    }
+    .draft-line p::after {
+      content: '';
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: #093FEE;
+      margin-left: 0.12em;
+      transform: translateY(0.18em);
+      animation: draft-caret 0.9s step-end infinite;
+    }
+    .draft-input-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 1px solid rgba(8, 8, 9, 0.08);
+      border-radius: 999px;
+      background: rgba(253, 253, 253, 0.95);
+      color: #A3A7B2;
+      font-weight: 800;
+      min-height: 3.05rem;
+      margin-top: 0.15rem;
+      padding: 0 0.55rem 0 1rem;
+    }
+    .draft-input-shell i {
+      width: 2.05rem;
+      height: 2.05rem;
+      border-radius: 50%;
+      background: rgba(9, 63, 238, 0.12);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .draft-input-shell i svg {
+      width: 1.08rem;
+      height: 1.08rem;
+      display: block;
+      fill: none;
+      stroke: #093FEE;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @keyframes draft-caret {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0; }
+    }
+    .finn-message-card {
+      align-self: stretch;
+      background: linear-gradient(180deg, #062FBE, #093FEE);
+      color: #FDFDFD;
+      box-shadow: 0 22px 56px rgba(6, 47, 190, 0.16);
+    }
+    .finn-message-card .story-label {
+      color: rgba(253, 253, 253, 0.72);
+    }
+    .notification-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(9, 63, 238, 0.16);
+      border-radius: 1.25rem;
+      background: linear-gradient(180deg, #FDFDFD 0%, #F2F6FF 100%);
+      color: #080809;
+      box-shadow: 0 24px 50px rgba(6, 47, 190, 0.16);
+      padding: clamp(1rem, 2.5vw, 1.25rem);
+    }
+    .notification-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: #093FEE;
+    }
+    .finn-message-top {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      position: relative;
+      z-index: 1;
+    }
+    .finn-message-top img {
+      width: 56px;
+      height: 56px;
+      border: 2px solid #FDFDFD;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #FDFDFD, #DCE5FF);
+      box-shadow: 0 10px 24px rgba(6, 47, 190, 0.16), 0 0 0 5px rgba(9, 63, 238, 0.12);
+      object-fit: cover;
+      object-position: 50% 28%;
+    }
+    .finn-message-top strong {
+      display: block;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #080809;
+    }
+    .finn-message-top span {
+      display: block;
+      color: #6D7280;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-top: 0.15rem;
+    }
+    .notification-card p {
+      position: relative;
+      z-index: 1;
+      color: #1D2433;
+      font-size: clamp(1rem, 2vw, 1.16rem);
+      font-weight: 800;
+      line-height: 1.5;
+      margin: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .draft-line,
+      .draft-line p,
+      .draft-line p::after,
+      .finn-message-card,
+      .preview-card {
+        animation: none;
+        transition: none;
+      }
+      .draft-line {
+        position: static;
+        opacity: 1;
+        transform: none;
+      }
+      .draft-line p {
+        white-space: normal;
+      }
+      .draft-line p::after {
+        display: none;
+      }
+    }
+    .personal-message-note {
+      color: #080809;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      font-weight: 900;
+      line-height: 1.45;
+      margin: 0 0 1rem;
+    }
+    .conversation-simulator {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.62fr) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: stretch;
+      border: 1px solid rgba(9, 63, 238, 0.12);
+      border-radius: 1.25rem;
+      padding: 1rem;
+      background: linear-gradient(180deg, rgba(253, 253, 253, 0.96), rgba(9, 63, 238, 0.06));
+      box-shadow: 0 28px 70px rgba(6, 47, 190, 0.12);
+    }
+    .scenario-panel,
+    .chat-card {
+      border-radius: 1rem;
+      background: #FDFDFD;
+      border: 1px solid rgba(8, 8, 9, 0.07);
+      box-shadow: 0 14px 34px rgba(6, 47, 190, 0.08);
+    }
+    .scenario-panel,
+    .chat-card {
+      padding: clamp(1.05rem, 3vw, 1.55rem);
+    }
+    .scenario-panel h3 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      color: #080809;
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+    }
+    .scenario-list,
+    .chat-preview-panel,
+    .chat-before-after {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .scenario-card {
+      width: 100%;
+      min-height: 3.25rem;
+      border: 1px solid rgba(9, 63, 238, 0.14);
+      border-radius: 0.85rem;
+      background: #FDFDFD;
+      color: #080809;
+      cursor: pointer;
+      font-weight: 900;
+      line-height: 1.25;
+      padding: 0.85rem 0.95rem;
+      text-align: left;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .scenario-card:hover,
+    .scenario-card.active {
+      background: #093FEE;
+      border-color: #093FEE;
+      color: #FDFDFD;
+      box-shadow: 0 12px 24px rgba(9, 63, 238, 0.18);
+      transform: translateY(-1px);
+    }
+    .chat-topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #A3A7B2;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    .chat-topline span:first-child {
+      color: #093FEE;
+    }
+    .tone-selector {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      border-radius: 999px;
+      background: rgba(9, 63, 238, 0.07);
+      padding: 0.35rem;
+      margin-bottom: 1rem;
+    }
+    .tone-chip {
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #080809;
+      cursor: pointer;
+      font-weight: 900;
+      padding: 0.58rem 0.85rem;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+    .tone-chip.active {
+      background: #093FEE;
+      color: #FDFDFD;
+      box-shadow: 0 10px 20px rgba(9, 63, 238, 0.18);
+    }
+    .chat-before-after {
+      margin-bottom: 1rem;
+    }
+    .message-block {
+      border-radius: 1rem;
+      padding: 1rem;
+    }
+    .message-block.message-pulse {
+      animation: message-pulse 0.38s ease;
+    }
+    @keyframes message-pulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.012); }
+      100% { transform: scale(1); }
+    }
+    .message-block span {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+    .message-block p {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.55;
+    }
+    .before-message {
+      background: rgba(163, 167, 178, 0.12);
+      color: #080809;
+    }
+    .before-message span {
+      color: #A3A7B2;
+    }
+    .after-message {
+      background: linear-gradient(180deg, #062FBE, #093FEE);
+      color: #FDFDFD;
+      box-shadow: 0 18px 40px rgba(6, 47, 190, 0.18);
+    }
+    .after-message span {
+      color: rgba(253, 253, 253, 0.7);
+    }
+    .payment-plan-card {
+      border: 1px solid rgba(9, 63, 238, 0.14);
+      border-radius: 1rem;
+      background: rgba(9, 63, 238, 0.07);
+      color: #080809;
+      margin-bottom: 1rem;
+      padding: 1rem;
+    }
+    .payment-plan-card span {
+      display: block;
+      color: #093FEE;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+    .payment-plan-card strong {
+      display: block;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      color: #080809;
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 0.35rem;
+    }
+    .payment-plan-card p {
+      color: #A3A7B2;
+      font-weight: 800;
+    }
+    .rewrite-button {
+      width: 100%;
+      min-height: 3.25rem;
+      border: 0;
+      border-radius: 0.85rem;
+      background: #093FEE;
+      color: #FDFDFD;
+      cursor: pointer;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .rewrite-button:hover {
+      background: #062FBE;
+      box-shadow: 0 14px 30px rgba(6, 47, 190, 0.22);
+      transform: translateY(-1px);
+    }
+    .why-card {
+      border-left: 4px solid #093FEE;
+      padding-left: 0.95rem;
+    }
+    .why-card h4 {
+      color: #080809;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 0.35rem;
+    }
+    .why-card p {
+      color: #A3A7B2;
+      line-height: 1.6;
+    }
+    .conversation-positioning {
+      color: #080809;
+      font-weight: 900;
+      line-height: 1.5;
+      padding: 0 0.25rem;
+    }
+    .journey-section {
+      padding: 0 0 5.5rem;
+    }
+    .journey-heading {
+      max-width: 920px;
+      margin-bottom: 1.3rem;
+    }
+    .journey-heading h2 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(2.15rem, 5vw, 4.35rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: 0;
+      color: #080809;
+      margin-bottom: 1rem;
+    }
+    .journey-heading p {
+      max-width: 820px;
+      color: #A3A7B2;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.65;
+    }
+    .journey-toggle {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 2rem;
+    }
+    .journey-chip {
+      border: 1px solid rgba(9, 63, 238, 0.18);
+      border-radius: 999px;
+      background: #FDFDFD;
+      color: #080809;
+      cursor: pointer;
+      font-weight: 900;
+      padding: 0.68rem 0.95rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .journey-chip:hover,
+    .journey-chip.active {
+      background: #093FEE;
+      border-color: #093FEE;
+      color: #FDFDFD;
+      box-shadow: 0 12px 24px rgba(9, 63, 238, 0.18);
+      transform: translateY(-1px);
+    }
+    .journey-timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.8rem;
+      padding-top: 2.3rem;
+    }
+    .journey-line {
+      position: absolute;
+      top: 1rem;
+      left: 8%;
+      right: 8%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(9, 63, 238, 0.12);
+      overflow: hidden;
+    }
+    .journey-line-fill {
+      display: block;
+      width: var(--journey-progress, 0%);
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #062FBE, #093FEE);
+      transition: width 0.45s ease;
+    }
+    .journey-step {
+      position: relative;
+      display: grid;
+      gap: 0.75rem;
+      align-content: start;
+    }
+    .journey-icon {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+      width: 3rem;
+      height: 3rem;
+      border: 1px solid rgba(9, 63, 238, 0.16);
+      border-radius: 1rem;
+      background: #FDFDFD;
+      color: #093FEE;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(6, 47, 190, 0.12);
+      transition: background 0.25s, color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .journey-step.is-visible .journey-icon {
+      background: #093FEE;
+      color: #FDFDFD;
+      box-shadow: 0 16px 32px rgba(9, 63, 238, 0.22);
+      transform: translateY(-2px);
+    }
+    .journey-card {
+      min-height: 350px;
+      border: 1px solid rgba(8, 8, 9, 0.07);
+      border-radius: 1rem;
+      background: #FDFDFD;
+      padding: 1rem;
+      box-shadow: 0 16px 38px rgba(6, 47, 190, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .journey-card:hover,
+    .journey-step.is-visible .journey-card {
+      border-color: rgba(9, 63, 238, 0.18);
+      box-shadow: 0 22px 48px rgba(6, 47, 190, 0.14);
+      transform: translateY(-3px);
+    }
+    .journey-step-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 0.5rem;
+      background: rgba(9, 63, 238, 0.08);
+      color: #093FEE;
+      font-weight: 900;
+      margin-bottom: 0.8rem;
+    }
+    .journey-card h3 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      color: #080809;
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+    }
+    .journey-card p {
+      color: #A3A7B2;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 0.85rem;
+    }
+    .journey-card small {
+      display: block;
+      color: #080809;
+      font-weight: 900;
+      line-height: 1.45;
+      margin-top: 0.85rem;
+    }
+    .journey-mini {
+      border-radius: 0.85rem;
+      background: rgba(9, 63, 238, 0.07);
+      color: #080809;
+      font-weight: 900;
+      padding: 0.85rem;
+    }
+    .amount-mini strong {
+      display: block;
+      color: #093FEE;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 2.2rem;
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .amount-mini span,
+    .progress-copy span {
+      color: #A3A7B2;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .chat-mini,
+    .bubble-mini,
+    .closed-mini {
+      background: linear-gradient(180deg, #062FBE, #093FEE);
+      color: #FDFDFD;
+      line-height: 1.45;
+    }
+    .bubble-mini {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .journey-card:hover .bubble-mini {
+      box-shadow: 0 14px 28px rgba(6, 47, 190, 0.2);
+      transform: translateY(-5px);
+    }
+    .progress-copy {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .progress-copy strong {
+      color: #093FEE;
+    }
+    .journey-progress {
+      height: 0.55rem;
+      border-radius: 999px;
+      background: rgba(9, 63, 238, 0.12);
+      overflow: hidden;
+    }
+    .journey-progress span {
+      display: block;
+      width: 50%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #062FBE, #093FEE);
+    }
+    .closed-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.2rem;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 1.25rem;
+    }
+    .freelance-section {
+      padding: 0 0 5.5rem;
+    }
+    .freelance-heading {
+      max-width: 880px;
+      margin-bottom: 2rem;
+    }
+    .freelance-label,
+    .pain-kicker {
+      display: block;
+      color: #093FEE;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      margin-bottom: 0.7rem;
+      text-transform: uppercase;
+    }
+    .freelance-heading h2 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(2.15rem, 5vw, 4.35rem);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: 0;
+      color: #080809;
+      margin-bottom: 1rem;
+    }
+    .freelance-heading p {
+      color: #A3A7B2;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.65;
+    }
+    .freelance-hero-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(320px, 0.78fr);
+      gap: 1rem;
+      align-items: stretch;
+      border-radius: 1.2rem;
+      background: linear-gradient(180deg, #062FBE, #093FEE);
+      color: #FDFDFD;
+      padding: clamp(1.25rem, 4vw, 2.2rem);
+      box-shadow: 0 26px 70px rgba(6, 47, 190, 0.22);
+      margin-bottom: 1rem;
+    }
+    .freelance-scenario-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .freelance-scenario-copy h3 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(2rem, 4.4vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .freelance-scenario-copy p {
+      max-width: 620px;
+      color: rgba(253, 253, 253, 0.78);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      font-weight: 800;
+    }
+    .project-payment-card {
+      border-radius: 1rem;
+      background: #FDFDFD;
+      color: #080809;
+      padding: 1.2rem;
+      box-shadow: 0 18px 44px rgba(8, 8, 9, 0.12);
+    }
+    .project-payment-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: start;
+      margin-bottom: 0.8rem;
+    }
+    .project-payment-top span {
+      color: #A3A7B2;
+      font-weight: 900;
+    }
+    .project-payment-top strong {
+      color: #093FEE;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 0.95;
+    }
+    .project-payment-card > p {
+      color: #080809;
+      font-weight: 900;
+      margin-bottom: 0.9rem;
+    }
+    .payment-stages {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .payment-stages div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border: 1px solid rgba(9, 63, 238, 0.12);
+      border-radius: 0.8rem;
+      background: rgba(9, 63, 238, 0.06);
+      padding: 0.8rem 0.9rem;
+    }
+    .payment-stages span {
+      color: #093FEE;
+      font-weight: 900;
+    }
+    .payment-stages strong {
+      color: #080809;
+      text-align: right;
+    }
+    .project-payment-card small {
+      color: #A3A7B2;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .freelance-pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
       margin-bottom: 1.2rem;
-      animation: rotate-phone 2.2s infinite;
     }
-    @keyframes rotate-phone {
-      0% { transform: rotate(0deg); }
-      20% { transform: rotate(-20deg); }
-      40% { transform: rotate(90deg); }
-      60% { transform: rotate(0deg); }
-      100% { transform: rotate(0deg); }
+    .freelance-pain-card {
+      min-height: 320px;
+      border: 1px solid rgba(8, 8, 9, 0.07);
+      border-radius: 1rem;
+      background: #FDFDFD;
+      padding: 1.15rem;
+      box-shadow: 0 16px 38px rgba(6, 47, 190, 0.08);
+    }
+    .freelance-pain-card h3 {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      color: #080809;
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.18;
+      margin-bottom: 0.9rem;
+    }
+    .freelance-pain-card p {
+      color: #A3A7B2;
+      line-height: 1.6;
+      margin-bottom: 0.85rem;
+    }
+    .freelance-pain-card ul {
+      display: grid;
+      gap: 0.55rem;
+      margin: 0;
+      padding: 0;
+    }
+    .freelance-pain-card li {
+      list-style: none;
+      color: #080809;
+      font-weight: 900;
+    }
+    .freelance-progress-card {
+      border-radius: 0.9rem;
+      background: rgba(9, 63, 238, 0.07);
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .freelance-progress-copy {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .freelance-progress-copy strong {
+      color: #093FEE;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .freelance-progress-copy span {
+      color: #A3A7B2;
+      font-weight: 800;
+      text-align: right;
+    }
+    .freelance-progress {
+      height: 0.6rem;
+      border-radius: 999px;
+      background: rgba(9, 63, 238, 0.12);
+      overflow: hidden;
+    }
+    .freelance-progress span {
+      display: block;
+      width: 53%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #062FBE, #093FEE);
+    }
+    .followup-example {
+      display: grid;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .followup-example div {
+      border-radius: 0.85rem;
+      padding: 0.85rem;
+    }
+    .followup-example div:first-child {
+      background: rgba(163, 167, 178, 0.12);
+    }
+    .followup-example div:last-child {
+      background: linear-gradient(180deg, #062FBE, #093FEE);
+      color: #FDFDFD;
+    }
+    .followup-example span {
+      display: block;
+      color: inherit;
+      opacity: 0.72;
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+    }
+    .followup-example p {
+      color: inherit;
+      font-weight: 800;
+      margin: 0;
+    }
+    .followup-card > strong {
+      display: block;
+      color: #093FEE;
+      font-weight: 900;
+      line-height: 1.4;
+    }
+    .freelance-killer-line {
+      color: #080809;
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.16;
+      max-width: 900px;
+    }
+    .debtmate-footer {
+      background: linear-gradient(180deg, #062FBE, #093FEE);
+      border-color: rgba(253, 253, 253, 0.18);
+      color: #FDFDFD;
+    }
+    @media (max-width: 1100px) {
+      .glass-header.mobile-header-enabled .mobile-header-toggle {
+        position: relative;
+        top: auto;
+        right: auto;
+        z-index: 1;
+      }
+    }
+    @media (max-width: 860px) {
+      .debtmate-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 3.5rem 0 3rem;
+      }
+      .debtmate-hero-panel {
+        max-width: 560px;
+      }
+      .friends-bank-content {
+        grid-template-columns: 1fr;
+      }
+      .friends-bank-intro {
+        position: static;
+      }
+      .mascot-grid {
+        grid-template-columns: 1fr;
+      }
+      .mascot-card {
+        min-height: auto;
+      }
+      .iou-builder {
+        grid-template-columns: 1fr;
+      }
+      .iou-preview-panel {
+        position: static;
+      }
+      .conversation-simulator {
+        grid-template-columns: 1fr;
+      }
+      .conversation-story {
+        grid-template-columns: 1fr;
+      }
+      .journey-timeline {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding-top: 0;
+        padding-left: 2.2rem;
+      }
+      .journey-line {
+        top: 1.5rem;
+        bottom: 1.5rem;
+        left: 0.85rem;
+        right: auto;
+        width: 4px;
+        height: auto;
+      }
+      .journey-line-fill {
+        width: 100%;
+        height: var(--journey-progress, 0%);
+      }
+      .journey-step {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+      }
+      .journey-icon {
+        justify-self: start;
+        margin-left: -2.85rem;
+      }
+      .journey-card {
+        min-height: auto;
+      }
+      .freelance-hero-card,
+      .freelance-pain-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .debtmate-hero,
+      .trust-section,
+      .friends-bank-section,
+      .mascots-section,
+      .iou-builder-section,
+      .conversation-section,
+      .journey-section,
+      .freelance-section {
+        width: min(100% - 24px, 1120px);
+      }
+      .debtmate-logo {
+        width: 86px;
+        height: 86px;
+        border-radius: 22px;
+      }
+      .moments-grid {
+        grid-template-columns: 1fr;
+      }
+      .moment-card,
+      .moment-card-wide {
+        grid-column: auto;
+        min-height: auto;
+      }
+      .balance-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .iou-builder {
+        padding: 0.65rem;
+      }
+      .conversation-simulator {
+        padding: 0.65rem;
+      }
+      .chat-topline {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .journey-toggle {
+        gap: 0.45rem;
+      }
+      .journey-chip {
+        padding: 0.62rem 0.78rem;
+      }
+      .mascot-visual {
+        min-height: 280px;
+      }
+      .mascot-visual img {
+        height: 270px;
+      }
+      .debik-tool {
+        min-width: 6.4rem;
+        padding-inline: 0.7rem;
+        font-size: 0.82rem;
+      }
+      .preview-topline,
+      .preview-details div,
+      .preview-link-box {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .preview-details dd,
+      .preview-link-box strong {
+        text-align: left;
+      }
     }
   </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const builder = document.querySelector('.iou-builder');
+      if (!builder) return;
+
+      const personInput = document.getElementById('personName');
+      const amountInput = document.getElementById('iouAmount');
+      const reasonInput = document.getElementById('iouReason');
+      const commentInput = document.getElementById('iouComment');
+      const previewFlip = document.getElementById('agreementPreview');
+      const showCounterpartyPreview = document.getElementById('showCounterpartyPreview');
+      const returnOwnerPreview = document.getElementById('returnOwnerPreview');
+      const previewDirection = document.getElementById('previewDirection');
+      const previewAmount = document.getElementById('previewAmount');
+      const previewReason = document.getElementById('previewReason');
+      const previewReturn = document.getElementById('previewReturn');
+      const previewComment = document.getElementById('previewComment');
+      const previewTerms = document.getElementById('previewTerms');
+      const counterpartyDirection = document.getElementById('counterpartyDirection');
+      const counterpartyAmount = document.getElementById('counterpartyAmount');
+      const counterpartyPersonLabel = document.getElementById('counterpartyPersonLabel');
+      const counterpartyPerson = document.getElementById('counterpartyPerson');
+      const counterpartyReason = document.getElementById('counterpartyReason');
+      const counterpartyReturn = document.getElementById('counterpartyReturn');
+      const counterpartyComment = document.getElementById('counterpartyComment');
+      const counterpartyTerms = document.getElementById('counterpartyTerms');
+      const elapsedTime = document.getElementById('elapsedTime');
+      let chosenDirection = 'Alex → Matthew';
+      let chosenReturn = '30. Juni';
+      let pulseTimer;
+
+      function pulsePreview() {
+        if (!previewFlip) return;
+        window.clearTimeout(pulseTimer);
+        previewFlip.classList.remove('preview-pulse');
+        void previewFlip.offsetWidth;
+        previewFlip.classList.add('preview-pulse');
+        pulseTimer = window.setTimeout(() => previewFlip.classList.remove('preview-pulse'), 440);
+      }
+
+      function showOwnerSide() {
+        if (!previewFlip) return;
+        previewFlip.classList.remove('is-flipped');
+        previewFlip.querySelector('.preview-card-front').setAttribute('aria-hidden', 'false');
+        previewFlip.querySelector('.preview-card-back').setAttribute('aria-hidden', 'true');
+      }
+
+      function getPersonName() {
+        const personName = personInput.value.trim() || 'Matthew';
+        if (chosenDirection.includes('↔')) return `Alex ↔ ${personName}`;
+        if (chosenDirection.startsWith('Matthew')) return `${personName} → Alex`;
+        return `Alex → ${personName}`;
+      }
+
+      function getCounterpartyText() {
+        const personName = personInput.value.trim() || 'Matthew';
+        if (chosenDirection.includes('↔')) {
+          return {
+            title: `${personName} und Alex teilen die Ausgabe`,
+            label: 'Andere Seite',
+            person: personName
+          };
+        }
+        if (chosenDirection.startsWith('Matthew')) {
+          return {
+            title: `Alex schuldet ${personName}`,
+            label: 'Wer zurückzahlt',
+            person: 'Alex'
+          };
+        }
+        return {
+          title: `${personName} schuldet Alex`,
+          label: 'Rückzahlung an',
+          person: 'Alex'
+        };
+      }
+
+      function updatePreview() {
+        previewDirection.textContent = getPersonName();
+        const amount = amountInput.value.trim() || '2.500 €';
+        const reason = reasonInput.value.trim() || 'Nicht angegeben';
+        const comment = commentInput.value.trim() || 'Kein Kommentar';
+        previewAmount.textContent = amount;
+        previewReason.textContent = reason;
+        previewReturn.textContent = chosenReturn;
+        previewComment.textContent = comment;
+
+        const counterparty = getCounterpartyText();
+        counterpartyDirection.textContent = counterparty.title;
+        counterpartyAmount.textContent = amount;
+        counterpartyPersonLabel.textContent = counterparty.label;
+        counterpartyPerson.textContent = counterparty.person;
+        counterpartyReason.textContent = reason;
+        counterpartyReturn.textContent = chosenReturn;
+        counterpartyComment.textContent = comment;
+        showCounterpartyPreview.querySelector('strong').textContent = "Bildschirm der anderen Seite zeigen";
+
+        const activeTerms = Array.from(document.querySelectorAll('.terms-chips .choice-chip.active'))
+          .map((chip) => chip.dataset.term)
+          .filter(Boolean);
+        previewTerms.innerHTML = '';
+        counterpartyTerms.innerHTML = '';
+        (activeTerms.length ? activeTerms : ['Keine zusätzlichen Bedingungen']).forEach((term) => {
+          const li = document.createElement('li');
+          li.textContent = term.startsWith('Keine zusätzlichen') ? term : `✓ ${term}`;
+          previewTerms.appendChild(li);
+          counterpartyTerms.appendChild(li.cloneNode(true));
+        });
+        elapsedTime.textContent = `${Math.min(30, 18 + activeTerms.length + Math.max(0, reasonInput.value.length % 5))} Sekunden`;
+        pulsePreview();
+      }
+
+      showCounterpartyPreview.addEventListener('click', () => {
+        previewFlip.classList.add('is-flipped');
+        previewFlip.querySelector('.preview-card-front').setAttribute('aria-hidden', 'true');
+        previewFlip.querySelector('.preview-card-back').setAttribute('aria-hidden', 'false');
+      });
+
+      returnOwnerPreview.addEventListener('click', () => {
+        showOwnerSide();
+      });
+
+      builder.querySelectorAll('[data-choice-group]').forEach((group) => {
+        group.addEventListener('click', (event) => {
+          const chip = event.target.closest('.choice-chip');
+          if (!chip) return;
+          group.querySelectorAll('.choice-chip').forEach((item) => item.classList.remove('active'));
+          chip.classList.add('active');
+          if (chip.dataset.direction) chosenDirection = chip.dataset.direction;
+          if (chip.dataset.reason) reasonInput.value = chip.dataset.reason;
+          if (chip.dataset.return) chosenReturn = chip.dataset.return;
+          showOwnerSide();
+          updatePreview();
+        });
+      });
+
+      document.querySelector('.terms-chips').addEventListener('click', (event) => {
+        const chip = event.target.closest('.choice-chip');
+        if (!chip) return;
+        chip.classList.toggle('active');
+        showOwnerSide();
+        updatePreview();
+      });
+
+      [personInput, amountInput, reasonInput, commentInput].forEach((input) => {
+        input.addEventListener('input', () => {
+          showOwnerSide();
+          updatePreview();
+        });
+      });
+
+      updatePreview();
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const draft = document.getElementById('hesitationDraft');
+      if (!draft) return;
+
+      const phrases = [
+        "Du schuldest mir das schon ewig.",
+        "Erinnerst du dich, als du dir Geld geliehen hast?",
+        "Wann zahlst du mir das endlich zurück?!",
+        "Ich brauche es jetzt wirklich!"
+      ];
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        draft.textContent = phrases[1];
+        return;
+      }
+
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+      draft.textContent = '';
+
+      function tick() {
+        const phrase = phrases[phraseIndex];
+        draft.textContent = phrase.slice(0, charIndex);
+
+        if (!deleting && charIndex < phrase.length) {
+          charIndex += 1;
+          window.setTimeout(tick, 48 + Math.random() * 42);
+          return;
+        }
+
+        if (!deleting) {
+          deleting = true;
+          window.setTimeout(tick, 760);
+          return;
+        }
+
+        if (charIndex > 0) {
+          charIndex -= 1;
+          window.setTimeout(tick, 24 + Math.random() * 24);
+          return;
+        }
+
+        deleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        window.setTimeout(tick, 280);
+      }
+
+      window.setTimeout(tick, 420);
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const simulator = document.getElementById('conversation-simulator');
+      if (!simulator) return;
+
+      const scenarioTitle = document.getElementById('chatScenarioTitle');
+      const beforeMessage = document.getElementById('beforeMessage');
+      const afterMessage = document.getElementById('afterMessage');
+      const whyText = document.getElementById('whyText');
+      const paymentPlanCard = document.getElementById('paymentPlanCard');
+      const rewriteButton = document.getElementById('rewriteButton');
+      const afterBlock = document.querySelector('.after-message');
+      let activeScenario = 'forgot';
+      let activeTone = 'friendly';
+      let rewriteSoft = false;
+
+      const messages = {
+        forgot: {
+          title: "Ein Freund hat vergessen zu zahlen",
+          before: "Du schuldest mir das schon ewig.",
+          why: "Ein ruhiger Ton ohne Vorwürfe = weniger Verteidigung und eine bessere Chance auf eine Einigung.",
+          tones: {
+            friendly: "Hallo! Kurze Erinnerung an unsere Vereinbarung. Wann würde es dir passen, zurückzuzahlen?",
+            neutral: "Hallo! Kurze Erinnerung an unsere Rückzahlungsvereinbarung. Falls sich deine Pläne geändert haben, lass uns sprechen.",
+            firm: "Hallo. Laut unserer Vereinbarung ist der Rückzahlungstermin bereits verstrichen. Lass uns einen neuen Termin besprechen."
+          }
+        },
+        overdue: {
+          title: "Zahlung überfällig",
+          before: "Du hast den Termin schon wieder verpasst.",
+          why: "Wenn man sich auf den Termin und den nächsten Schritt konzentriert, wird das Gespräch weniger konfrontativ.",
+          tones: {
+            friendly: "Hallo! Der Termin scheint verstrichen zu sein. Sollen wir in Ruhe einen neuen Tag finden, der dir passt?",
+            neutral: "Hallo. Der Rückzahlungstermin ist verstrichen. Lass uns einen neuen Termin vereinbaren, damit die Vereinbarung klar bleibt.",
+            firm: "Hallo. Die Rückzahlungsfrist in unserer Vereinbarung ist abgelaufen. Bitte nenne ein konkretes Datum für die Rückzahlung."
+          }
+        },
+        missing: {
+          title: "Die Person ist verschwunden",
+          before: "Warum ignorierst du mich?",
+          why: "Die Nachricht lässt Raum für eine Antwort und macht aus einer Erinnerung keinen Vorwurf.",
+          tones: {
+            friendly: "Hallo! Ich möchte dich nicht unter Druck setzen — ich wollte nur fragen, ob mit unserer Vereinbarung alles okay ist?",
+            neutral: "Hallo. Ich habe nichts zur Rückzahlung gehört. Melde dich bitte, wenn du einen neuen Termin besprechen kannst.",
+            firm: "Hallo. Mir ist eine Antwort zu unserer Vereinbarung wichtig. Lass uns heute einen neuen Termin festlegen."
+          }
+        },
+        schedule: {
+          title: "Ein neuer Zeitplan ist nötig",
+          before: "Wenn du nicht alles auf einmal zurückzahlen kannst, sag es einfach.",
+          why: "Ein realistischer Zeitplan macht die Rückzahlung stressfreier und erhöht die Chance, dass die Vereinbarung eingehalten wird.",
+          tones: {
+            friendly: "Ich verstehe, dass es gerade schwer sein kann, alles auf einmal zu stemmen. Sollen wir einen angenehmen Rückzahlungsplan vereinbaren?",
+            neutral: "Wir können den Betrag in 4 Zahlungen von je 1.250 € pro Monat aufteilen. Wenn das passt, halten wir den neuen Plan fest.",
+            firm: "Ich schlage vor, die Bedingungen zu aktualisieren: 1.250 € pro Monat für 4 Monate. Bitte bestätige, ob dieser Zeitplan für dich passt."
+          }
+        },
+        soft: {
+          title: "Ich möchte eine sanfte Erinnerung",
+          before: "Du erinnerst dich schon an das Geld?",
+          why: "Eine sanfte Erinnerung wirkt besser, wenn sich die andere Person nicht beschuldigt fühlt.",
+          tones: {
+            friendly: "Hallo! Nur eine sanfte Erinnerung an unsere Vereinbarung. Wenn es gerade nicht passt, finden wir eine andere Lösung.",
+            neutral: "Hallo. Erinnerung an die Rückzahlung, die wir vereinbart haben. Lass uns einen passenden Termin besprechen.",
+            firm: "Hallo. Wir müssen auf die Rückzahlung zurückkommen und einen klaren Termin festlegen."
+          }
+        },
+        formal: {
+          title: "Ich muss formeller sein",
+          before: "Bitte zahle das Geld ohne weitere Verzögerung zurück.",
+          why: "Ein formeller Ton hilft, Grenzen zu setzen, ohne in Druck umzuschlagen.",
+          tones: {
+            friendly: "Hallo! Ich möchte unsere Vereinbarung noch einmal ansprechen und einen konkreten Rückzahlungstermin vereinbaren.",
+            neutral: "Hallo. Ich schlage vor, im Rahmen unserer Vereinbarung einen neuen Rückzahlungstermin festzulegen.",
+            firm: "Hallo. Bitte bestätige bis Ende des Tages einen neuen Rückzahlungstermin im Rahmen unserer Vereinbarung."
+          }
+        },
+        partners: {
+          title: "Gemeinsame Ausgaben sind chaotisch geworden",
+          before: "Wir haben wohl den Überblick verloren, wer was bezahlt hat 😅",
+          why: "In einer Beziehung ist es wichtiger, Klarheit über Ausgaben zu schaffen, als zu beweisen, wer recht hat.",
+          tones: {
+            friendly: "Wir haben wohl ein paar gemeinsame Ausgaben angesammelt. Sollen wir sie in Ruhe klären?",
+            neutral: "Ich möchte etwas Ordnung in unsere gemeinsamen Ausgaben bringen — damit es für uns beide klar ist.",
+            firm: "Lass uns unsere gemeinsamen Ausgaben erfassen und aufteilen, damit später keine Verwirrung entsteht."
+          }
+        }
+      };
+
+      function pulseMessage() {
+        if (!afterBlock) return;
+        afterBlock.classList.remove('message-pulse');
+        void afterBlock.offsetWidth;
+        afterBlock.classList.add('message-pulse');
+      }
+
+      function updateConversation() {
+        const scenario = messages[activeScenario];
+        scenarioTitle.textContent = scenario.title;
+        beforeMessage.textContent = scenario.before;
+        afterMessage.textContent = scenario.tones[activeTone];
+        whyText.textContent = scenario.why;
+        paymentPlanCard.hidden = activeScenario !== 'schedule';
+        rewriteButton.textContent = activeScenario === 'partners' ? 'Ruhiger formulieren' : 'Sanfter formulieren';
+        rewriteSoft = false;
+        pulseMessage();
+      }
+
+      simulator.querySelectorAll('.scenario-card').forEach((button) => {
+        button.addEventListener('click', () => {
+          simulator.querySelectorAll('.scenario-card').forEach((item) => item.classList.remove('active'));
+          button.classList.add('active');
+          activeScenario = button.dataset.scenario;
+          activeTone = activeScenario === 'formal' ? 'firm' : 'friendly';
+          simulator.querySelectorAll('.tone-chip').forEach((chip) => {
+            chip.classList.toggle('active', chip.dataset.tone === activeTone);
+          });
+          updateConversation();
+        });
+      });
+
+      simulator.querySelectorAll('.tone-chip').forEach((button) => {
+        button.addEventListener('click', () => {
+          simulator.querySelectorAll('.tone-chip').forEach((item) => item.classList.remove('active'));
+          button.classList.add('active');
+          activeTone = button.dataset.tone;
+          updateConversation();
+        });
+      });
+
+      rewriteButton.addEventListener('click', () => {
+        rewriteSoft = !rewriteSoft;
+        beforeMessage.textContent = activeScenario === 'partners'
+          ? "Du hast die Zahlungen schon wieder durcheinandergebracht, und jetzt ist unklar, wer wem was schuldet."
+          : "Du schuldest mir das schon ewig.";
+        afterMessage.textContent = rewriteSoft
+          ? "Hallo! Erinnerung an unsere Vereinbarung. Wenn es gerade nicht passt, können wir eine passende Lösung besprechen."
+          : messages[activeScenario].tones[activeTone];
+        rewriteButton.textContent = rewriteSoft ? 'Zurück zum Beispielszenario' : (activeScenario === 'partners' ? 'Ruhiger formulieren' : 'Sanfter formulieren');
+        pulseMessage();
+      });
+
+      updateConversation();
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const journey = document.getElementById('agreement-journey');
+      if (!journey) return;
+
+      const timeline = journey.querySelector('.journey-timeline');
+      const steps = Array.from(journey.querySelectorAll('.journey-step'));
+      const chips = Array.from(journey.querySelectorAll('.journey-chip'));
+      const data = {
+        friends: [
+          ["Vereinbarung erstellt", "Alex hat Matthew 2.500 € für eine Reise geliehen.", "2.500 €", "Rückzahlung bis 30. Juni", "Alles beginnt mit einer einfachen Vereinbarung."],
+          ["Beide Seiten haben die Bedingungen bestätigt", "Die Bedingungen werden für alle Beteiligten identisch gespeichert.", "✓ Matthew hat die Vereinbarung bestätigt", "", "Kein „Das habe ich nie gesagt“ mehr."],
+          ["Eine ruhige Erinnerung", "Forseta schlägt eine ruhige Formulierung vor.", "Hallo 😊 Kurze Erinnerung an unsere Vereinbarung.", "", "Forseta hilft dir, ohne Konflikt zu erinnern."],
+          ["Teilweise Rückzahlung", "Ein angenehmer Plan ist besser als angespanntes Schweigen.", "1.250 € von 2.500 €", "Verbleibend: 1.250 €", "Du musst nicht alles auf einmal zurückzahlen."],
+          ["Vereinbarung abgeschlossen", "Alles ist erledigt. Keine Anspannung mehr.", "✓ Abgeschlossen", "", "Beziehungen sind wichtiger als unangenehme Gespräche."]
+        ],
+        partners: [
+          ["Ausgaben erfasst", "Wer was für Urlaub, Tickets und Hotel bezahlt hat — alles festgehalten.", "7.400 €", "Gemeinsame Reiseausgaben", "Zuerst brauchst du das ganze Bild."],
+          ["Regeln vereinbart", "Beide sehen dieselbe Liste mit Ausgaben und Anteilen.", "✓ Bedingungen bestätigt", "", "Weniger Annahmen — weniger Spannung."],
+          ["Eine sanfte Nachricht", "Forseta hilft, das Gespräch ohne Vorwürfe zu beginnen.", "Wir haben wohl ein paar gemeinsame Ausgaben angesammelt. Sollen wir sie in Ruhe klären?", "", "In einer Beziehung zählt der Ton genauso wie der Betrag."],
+          ["Ruhig geklärt", "Ein Teil wurde sofort bezahlt, der Rest ist über einen klaren Zeitraum verteilt.", "3.700 € von 7.400 €", "Verbleibend: 3.700 €", "Der Plan sollte für beide realistisch sein."],
+          ["Alles ist klar", "Die Ausgaben sind geklärt; die Vereinbarung hängt nicht mehr in der Luft.", "✓ Abgeschlossen", "", "Klarheit hilft, Geld aus der Beziehung herauszuhalten."]
+        ],
+        shared: [
+          ["Gemeinsame Ausgabe erstellt", "Die Gruppe hat für ein Geschenk und ein Abendessen zusammengelegt.", "1.800 €", "4 Teilnehmer", "Eine gemeinsame Ausgabe ist leichter abzuschließen, wenn alle sie sehen."],
+          ["Teilnehmer bestätigt", "Jede Person sieht ihren Anteil und den Gesamtstatus.", "✓ 4 von 4 bestätigt", "", "Keine Suche nach der Antwort in einem Chat mit 120 Nachrichten mehr."],
+          ["Eine ruhige Erinnerung", "Die Erinnerung klingt nach Abstimmung, nicht nach Druck.", "Hallo! Kurze Erinnerung an das Gruppengeschenk. Könntest du deinen Anteil schicken, wenn es dir passt?", "", "Ein normaler Ton hält die Atmosphäre normal."],
+          ["Teilweise bezahlt", "Beiträge kommen nach und nach rein, ohne manuelle Tabellen.", "1.350 € von 1.800 €", "Verbleibend: 450 €", "Die Gruppe sieht Fortschritt, kein Chaos."],
+          ["Sammlung abgeschlossen", "Alle haben mitgemacht, und der Einkauf wurde in Ruhe bezahlt.", "✓ Abgeschlossen", "", "Eine gemeinsame Ausgabe sollte nicht zu gemeinsamer Verlegenheit werden."]
+        ],
+        rent: [
+          ["Mietbedingungen erfasst", "Die Mitbewohner haben Miete und Nebenkosten erfasst.", "6.000 €", "Bis zum 5.", "Wiederkehrende Verpflichtungen lieben Klarheit besonders."],
+          ["Mitbewohner bestätigt", "Jede Person versteht Betrag, Datum und ihren Anteil.", "✓ Bedingungen bestätigt", "", "Für alle Teilnehmer sind dieselben Bedingungen sichtbar."],
+          ["Eine frühe Erinnerung", "Forseta erinnert vor der Frist, nicht nach einem Konflikt.", "Hallo! Die Miete ist in 3 Tagen fällig.", "", "Eine frühe Erinnerung klingt ruhiger."],
+          ["Teilweise bezahlt", "Eine Überweisung ist eingegangen, und alle sehen, was noch fehlt.", "3.000 € von 6.000 €", "Verbleibend: 3.000 €", "Status schlägt „Wer hat schon bezahlt?“-Nachrichten."],
+          ["Zeitraum abgeschlossen", "Die Monatsmiete ist bezahlt, und alles ist markiert.", "✓ Abgeschlossen", "", "Haushaltsausgaben sollten nicht den Haushalt ruinieren."]
+        ]
+      };
+
+      function setText(id, value) {
+        const node = document.getElementById(id);
+        if (node) node.textContent = value;
+      }
+
+      function updateJourney(type) {
+        const current = data[type] || data.friends;
+        current.forEach((item, index) => {
+          const n = index + 1;
+          setText(`journeyTitle${n}`, item[0]);
+          setText(`journeyText${n}`, item[1]);
+          if (n === 1) {
+            setText('journeyAmount1', item[2]);
+            setText('journeyMeta1', item[3]);
+          } else if (n === 4) {
+            setText('journeyMeta4', item[2]);
+            setText('journeyNote4', item[3]);
+          } else if (n === 5) {
+            const closed = journey.querySelector('.closed-mini');
+            if (closed) closed.textContent = item[2];
+          } else {
+            setText(`journeyMeta${n}`, item[2]);
+          }
+          setText(`journeySmall${n}`, item[4]);
+        });
+      }
+
+      function updateProgress() {
+        const viewportMid = window.innerHeight * 0.62;
+        let visibleCount = 0;
+        steps.forEach((step, index) => {
+          const rect = step.getBoundingClientRect();
+          const visible = rect.top < viewportMid;
+          step.classList.toggle('is-visible', visible);
+          if (visible) visibleCount = index + 1;
+        });
+        const progress = steps.length > 1 ? ((visibleCount - 1) / (steps.length - 1)) * 100 : 0;
+        timeline.style.setProperty('--journey-progress', `${Math.max(0, Math.min(100, progress))}%`);
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((item) => item.classList.remove('active'));
+          chip.classList.add('active');
+          updateJourney(chip.dataset.journey);
+          steps.forEach((step) => {
+            step.classList.remove('is-visible');
+            void step.offsetWidth;
+          });
+          updateProgress();
+        });
+      });
+
+      updateJourney('friends');
+      updateProgress();
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      window.addEventListener('resize', updateProgress);
+    });
+  </script>
+
+  <footer class="debtmate-footer text-center py-6 border-t w-full flex-none px-0">
+    <p class="text-sm">© 2026 Forseta<br>Klare Absprachen ohne unangenehme Momente.</p>
+    <p class="text-sm mt-2">
+      <a class="underline" href="assets/Forseta/ForSeta_PitchDeck_en.pdf" download>Pitchdeck (EN)</a>
+      <span class="mx-1 opacity-60">·</span>
+      <a class="underline" href="assets/Forseta/ForSeta_PitchDeck_ru.pdf" download>Pitchdeck (RU)</a>
+    </p>
+  </footer>
   <script src="js/mobile-header.js"></script>
   <script src="assets/arfa-header.js" defer></script>
 </body>
-</html> 
+</html>
